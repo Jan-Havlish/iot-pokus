@@ -10,6 +10,7 @@
 TFT_eSPI tft = TFT_eSPI();
 
 WebServer server(80);
+uint16_t currentColor = TFT_BLACK;
 
 int getLight() {
   int light = analogRead(WIO_LIGHT);
@@ -59,18 +60,16 @@ void setup(void) {
     server.send(200, "application/json", "{\"lightLevel\":\"" + lightLevel + "\"}");
   });
 
-  String colorString = "123456"; // hex barva FF00FF
-  uint32_t color = strtoul(colorString.c_str(), NULL, 16);
+  server.on("/set/color/{}", []() {
+  String colorString = server.pathArg(0);
+  currentColor = strtoul(colorString.c_str(), NULL, 16);
+  tft.fillScreen(currentColor);
+  server.send(200, "application/json",
+    "{\"colorSet\":\"" + colorString + "\"}");
+});
 
-  server.on("/set/color/{}", [&]() {
-    String colorString = server.pathArg(0);
-    color = strtoul(colorString.c_str(), NULL, 16);
-    tft.fillScreen(color);
-    server.send(200, "application/json", "{\"colorSet\":\"" + colorString + "\"}");
-  });
-
-  server.on("/get/color", [&]() {
-    server.send(200, "application/json", "{\"currentColor\":\"" + String(color, HEX) + "\"}");
+  server.on("/get/color", []() {
+  server.send(200, "application/json", "{\"currentColor\":\"" + String(currentColor, HEX) + "\"}");
   });
 
   server.begin();

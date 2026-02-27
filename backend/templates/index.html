@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8" />
+        <title>IoT Dashboard</title>
+        <style>
+            body {
+                font-family: sans-serif;
+                max-width: 800px;
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+            textarea {
+                width: 100%;
+                height: 80px;
+                font-family: monospace;
+                box-sizing: border-box;
+            }
+            .device {
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                padding: 1rem;
+                margin: 1.5rem 0;
+            }
+            .device h2 {
+                margin: 0 0 0.75rem 0;
+                font-size: 1.1rem;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+            }
+            td,
+            th {
+                padding: 0.35rem 0.6rem;
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+            th {
+                color: #666;
+                font-weight: normal;
+                font-size: 0.85rem;
+            }
+            .error {
+                color: red;
+            }
+            input[type="text"],
+            input[type="number"] {
+                width: 120px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>IoT Dashboard</h1>
+
+        <form method="post">
+            <label>Zařízení (IP adresy, každá na nový řádek):</label><br />
+            <textarea name="ips">{{ ips | join('\n') }}</textarea><br />
+            <button type="submit">Uložit a obnovit</button>
+        </form>
+
+        {% for dev in devices %}
+        <div class="device">
+            <h2>{{ dev.ip }}</h2>
+
+            {% if not dev.ok %}
+            <p class="error">❌ {{ dev.error }}</p>
+            {% else %} {% if dev.gets %}
+            <table>
+                <tr>
+                    <th>Hodnota</th>
+                    <th>Data</th>
+                </tr>
+                {% for g in dev.gets %}
+                <tr>
+                    <td>{{ g.text }}</td>
+                    <td>{{ g.value }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% endif %} {% for s in dev.sets %}
+            <form
+                method="post"
+                action="/set"
+                style="
+                    margin-top: 0.75rem;
+                    display: flex;
+                    gap: 0.5rem;
+                    align-items: center;
+                "
+            >
+                <input type="hidden" name="ip" value="{{ dev.ip }}" />
+                <input type="hidden" name="route" value="{{ s.route }}" />
+                <label>{{ s.text }}:</label>
+                {% if s.dataType == 'uint32' %}
+                <input type="color" name="value" value="#123456" />
+                {% else %}
+                <input
+                    type="text"
+                    name="value"
+                    placeholder="{{ s.dataType }}"
+                />
+                {% endif %}
+                <button type="submit">Nastavit</button>
+            </form>
+            {% endfor %} {% endif %}
+        </div>
+        {% endfor %}
+    </body>
+</html>
