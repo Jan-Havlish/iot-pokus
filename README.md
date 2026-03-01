@@ -33,12 +33,12 @@ uv run main.py
 5. V prohlížeči přistupte na v terminálu zobrazenou adresu
 
 ## Demonstrace projektu 
-![Po zapnutí a světelný senzor zakryt](../imgs/boot_up.jpg)
-![Naměřená nízká intenzita světla](../imgs/low_light.jpg)
-![světelný senzor odekryt](../imgs/uncover_light_sensor.jpg)
-![Naměřená vyšší světelná intenzita](../imgs/high_light.jpg)
-![Změna barvy z web ui](../imgs/change_color.png)
-![Projev změny barvy](../imgs/change_color.jpg)
+![Po zapnutí a světelný senzor zakryt](./imgs/boot_up.jpg)
+![Naměřená nízká intenzita světla](./imgs/low_light.jpg)
+![světelný senzor odekryt](./imgs/uncover_light_sensor.jpg)
+![Naměřená vyšší světelná intenzita](./imgs/high_light.jpg)
+![Změna barvy z web ui](./imgs/change_color.png)
+![Projev změny barvy](./imgs/change_color.jpg)
 
 ## Nedostatky
 - Stav se ukládá jen do mcu, po ztrátě napájení se obnoví výchozí stav, nikoliv poslední nastavený stav
