@@ -50,5 +50,5 @@ uv run main.py
 ### Použití jazykových modelů
 Při tvorbě tohoto projektu byly použity jazykové modely pro:
 - Tvorbu CSS (stylizování vzhledu web ui)
-- Py code pro převod formátů barev 
+- Py kód pro převod formátů barev 
 - Překlad chybových hlášek do pochopitelnější formy
