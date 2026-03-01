@@ -8,6 +8,7 @@ IPS_FILE = "devices.txt"
 
 
 def load_ips():
+    """Vrátí pole IP adress z textového souboru na serveru."""
     if not os.path.exists(IPS_FILE):
         return []
     with open(IPS_FILE) as f:
@@ -42,7 +43,7 @@ def fetch_value(ip, route):
 
 
 def fetch_device(ip):
-    """Vrátí schema + aktuální hodnoty GET rout, nebo chybu."""
+    """Vrátí schéma + aktuální hodnoty GET rout, nebo chybu."""
     try:
         schema = fetch_schema(ip)
         gets = []
@@ -85,7 +86,7 @@ def do_set():
         value = ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)
         print(value)
     try:
-        requests.get(f"http://{ip}/set/{route}/{value}", timeout=2)
+        requests.get(f"http://{ip}/set/{route}/{value}", timeout=10)
     except Exception:
         pass
     return redirect(url_for("index"))
@@ -93,4 +94,4 @@ def do_set():
 
 if __name__ == "__main__":
     print("server started")
-    app.run(debug=True)
+    app.run(debug=True, port=5000)

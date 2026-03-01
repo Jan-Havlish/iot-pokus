@@ -21,7 +21,7 @@ int getLight() {
 
 void showIp() {
   tft.fillScreen(TFT_BLUE);
-  tft.print(WiFi.localIP()); 
+  tft.print(WiFi.localIP());
 }
 
 void setup(void) {
@@ -30,7 +30,7 @@ void setup(void) {
   pinMode(WIO_LIGHT, INPUT);
   pinMode(WIO_KEY_A, INPUT_PULLUP);
   tft.begin();
-  tft.setRotation(1);    
+  tft.setRotation(1);
   tft.setTextColor(TFT_YELLOW);
   tft.setFreeFont(FSB24);
   tft.println();
@@ -52,7 +52,7 @@ void setup(void) {
   showIp();
 
   server.on("/", []() {
-    server.send(200, "application/json", "{\"get\":[{\"route\":\"light\",\"text\":\"Light level\"},{\"route\":\"color\",\"text\":\"Current color\"}],\"set\":[{\"route\":\"color\",\"dataType\":\"uint32\",\"text\":\"Set color\"}]}");
+    server.send(200, "application/json", "{\"get\":[{\"route\":\"light\",\"text\":\"Light level\"},{\"route\":\"color\",\"text\":\"Current color\"}],\"set\":[{\"route\":\"color\",\"dataType\":\"uint16\",\"text\":\"Set color\"}]}");
   });
 
   server.on("/get/light", []() {

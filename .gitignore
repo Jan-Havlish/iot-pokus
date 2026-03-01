@@ -1,2 +1,4 @@
 ssid.h
 backend/devices.txt
+backend/.venv
+.DS_Store
