@@ -33,11 +33,17 @@ uv run main.py
 5. V prohlížeči přistupte na v terminálu zobrazenou adresu
 
 ## Demonstrace projektu 
+Po zapnutí a světelný senzor zakryt
 ![Po zapnutí a světelný senzor zakryt](./imgs/boot_up.jpg)
+Naměřená nízká intenzita světla
 ![Naměřená nízká intenzita světla](./imgs/low_light.jpg)
-![světelný senzor odekryt](./imgs/uncover_light_sensor.jpg)
-![Naměřená vyšší světelná intenzita](./imgs/high_light.jpg)
+Světelný senzor odekryt
+![Světelný senzor odekryt](./imgs/uncover_light_sensor.png)
+Naměřená vyšší světelná intenzita
+![Naměřená vyšší světelná intenzita](./imgs/high_light.png)
+Změna barvy z web ui
 ![Změna barvy z web ui](./imgs/change_color.png)
+Projev změny barvy]
 ![Projev změny barvy](./imgs/change_color.jpg)
 
 ## Nedostatky
